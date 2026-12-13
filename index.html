@@ -25,18 +25,21 @@ aside{display:grid;grid-template-columns:1.4fr 1fr;gap:30px;padding:18px 4px}h2{
 .options .on{background:#125b98;color:white}
 #leave{font-size:20px;line-height:16px}
 #labels{color:#074f8d;font-weight:600}#labels i{background:#167ed3}
-.options label{grid-column:1/-1;display:flex;align-items:center;gap:14px;font-size:13px;color:#234e74}
-#alpha{height:20px;appearance:auto;accent-color:#125b98}#alpha:disabled{opacity:.25}
+.options label{white-space:nowrap;grid-column:1/-1;display:flex;align-items:center;gap:14px;font-size:13px;color:#234e74}
+#alpha{min-width:0;flex:1;height:20px;appearance:auto;accent-color:#125b98}#alpha:disabled{opacity:.25}
 #alpha::-webkit-slider-thumb{box-shadow:none}
-#coaching.compare+.tele:before{content:"Video original";font-size:13px;color:#14568d;font-weight:600}
+#coaching.compare+.tele:before{content:var(--orig);font-size:13px;color:#14568d;font-weight:600}
 @media(max-width:940px){#coaching.compare+.tele:before{grid-column:1/-1}#coaching{gap:10px}}
 @media(max-width:730px){#coaching{display:grid;padding:10px;gap:8px}#coaching strong{font-size:14px}#coaching p{font-size:13px}.options button{padding:6px}#goCompare{padding:8px}#labels{display:flex;bottom:37px}#coaching.compare+.tele:before{font-size:11px}}
 #atBall{color:#243f12;background:#e2f48f;font-weight:650}#atBall:hover{background:#d0ec58}#sphere{padding-inline:7px}#sphere:not(.on) svg{filter:grayscale(1);opacity:.7}#sphere:not(.on):after{content:'';position:absolute;background:#1b352b;width:2px;height:19px;transform:rotate(45deg)}
 @media(max-width:1030px){.panel:last-child .keys,#labels{bottom:48px}.views button{padding-inline:6px;font-size:11px}}
 @media(max-width:540px){.panel:last-child .keys,#labels{bottom:36px;left:3px}.views{right:6px}.views button{font-size:11px;padding-inline:7px}.tools{gap:2px}#sphere{padding-inline:4px}}
+.toolsMain{display:flex;justify-self:end;align-items:center;gap:6px;font-size:14px}#language{color:#094e43;border:1px solid #d6e3da;background:#fff;padding:7px;cursor:pointer}#info{padding-inline:7px}html[lang="zh-Hans"] body{font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif}html[lang="zh-Hans"] h1,html[lang="zh-Hans"] h2{letter-spacing:0}#film{background:#142c29}#help{max-height:86vh}
+@media(max-width:940px){#info{font-size:0;gap:0}#info svg{height:22px;width:22px}.toolsMain{gap:2px}}
+@media(max-width:440px){#language{font-size:13px}.modes button{font-size:13px}.phases button{font-size:12px}.tools .on{padding-inline:5px}.panel .tag{font-size:11px}.panel:last-child .tag svg{display:none}}
 </style>
 <main>
-<header><strong class="brand"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="17" stroke="none" fill="#006a57"/><path d="M3 10Q25 9 18 35M18 1Q11 27 33 26" stroke="#d4f57b" stroke-width="2.5"/></svg>Rally Lab</strong><div class="modes"><button id="one">Golpe a golpe</button><button id="all">Video completo</button></div><button id="info" data-ico="info">Cómo leerlo</button></header>
+<header><strong class="brand"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="17" stroke="none" fill="#006a57"/><path d="M3 10Q25 9 18 35M18 1Q11 27 33 26" stroke="#d4f57b" stroke-width="2.5"/></svg>Rally Lab</strong><div class="modes"><button id="one">Golpe a golpe</button><button id="all">Video completo</button></div><div class="toolsMain"><select id="language" aria-label="Idioma" title="Idioma"><option value="es">Español</option><option value="en">English</option><option value="zh-Hans">简体中文</option></select><button id="info" data-ico="info">Cómo leerlo</button></div></header>
 <div class="row"><div class="nav"><h1 id="name"></h1><small id="number"></small></div><div class="nav"><span class="hint">Selecciona un golpe</span><div id="shots" class="chipbar"></div></div></div>
 <section class="panes">
 <div class="panel"><canvas id="film" aria-label="Video con seguimiento corporal"></canvas><div class="tag" data-ico="film">Video original</div><div class="tools"><button id="joint" class="on" data-ico="body" title="Mostrar u ocultar articulaciones" aria-label="Articulaciones"></button><button id="wide" data-ico="expand">Cancha</button></div><div class="keys" id="ballLabel"><i></i>Pelota estimada</div></div>
@@ -50,7 +53,7 @@ aside{display:grid;grid-template-columns:1.4fr 1fr;gap:30px;padding:18px 4px}h2{
 <section class="transport">
 <div class="bar"><div class="nav"><button id="prev" data-ico="prev" title="Cuadro anterior" aria-label="Cuadro anterior"></button><button id="play" aria-label="Reproducir"></button><button id="next" data-ico="next" title="Cuadro siguiente" aria-label="Cuadro siguiente"></button></div>
 <span id="time"></span><div class="scrub"><div id="track" class="track"></div><input id="slider" aria-label="Tiempo de video" type="range" step="1"></div>
-<div class="nav"><button id="audio" title="Activar sonido" aria-label="Sonido"></button><button id="loop" class="on" data-ico="loop" title="Repetir" aria-label="Repetir"></button><select id="speed" aria-label="Velocidad"><option value=".25">0,25×</option><option value=".5" selected>0,5×</option><option value=".75">0,75×</option><option value="1">1×</option></select></div></div>
+<div class="nav"><button id="audio" title="Activar sonido" aria-label="Sonido"></button><button id="loop" class="on" data-ico="loop" title="Repetir" aria-label="Repetir"></button><select id="speed" aria-label="Velocidad"><option value=".25">0,25×</option><option value=".5">0,5×</option><option value=".75">0,75×</option><option value="1" selected>1×</option></select></div></div>
 <div id="phases" class="phases"></div></section>
 <aside><div><h2 id="title"></h2><p id="obs"></p></div><div class="advice"><strong id="adTitle">Para practicar</strong><p id="tip"></p></div></aside>
 <dialog id="help"><button id="close">Cerrar</button><h2>Cómo leer el movimiento</h2>
@@ -329,6 +332,7 @@ const pastBall=mesh(new T.BufferGeometry(),new T.MeshBasicMaterial({color:0x7387
 const nextBall=Array.from({length:16},()=>ball(.91,.91,.91,0x507609,scene))
 let showBall=true
 function flight(i){
+ if(i<15)return point(i,5).add(V(-3,2,2)).lerp(flight(15),ramp((i-12)/3))
  const [x,y,known]=orb[i]
  if(!known)return null
  const q=screenXY[i],h=between(point(i,7),point(i,8),.5)
@@ -366,7 +370,7 @@ function tennis(i,ghost){
  for(let o of [halo,focusRing]){o.position.copy(b);o.quaternion.copy(camera.quaternion);o.renderOrder=9}
  let p=[]
  for(let j=i;j>=Math.max(0,i-6);j--){let u=flight(j);if(!u)break;p.unshift(u)}
- if(p.length>1){
+ if(i>=15&&p.length>1){
   pastBall.geometry.dispose();pastBall.geometry=new T.TubeGeometry(new T.CatmullRomCurve3(p),32,.54,6,false);pastBall.visible=true
  }
  if(contact||i===403){
@@ -493,10 +497,11 @@ const icons={info:'M12 11v6m0-10v.3M22 12A10 10 0 1 1 2 12a10 10 0 0 1 20 0',fil
 function icon(k){return '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[k]+'"/></svg>'}
 document.querySelectorAll('[data-ico]').forEach(el=>el.insertAdjacentHTML('afterbegin',icon(el.dataset.ico)))
 
+let lang=0;
 const v=$('video'),film=$('film'),c=film.getContext('2d'),names=['Preparación','Armado','Aceleración','Impacto','Terminación','Recuperación']
-let current=352,n=5,full=false,wide=false,lines=true,repeat=true,start=0,end=446,playing=false,last=-1
+let current=0,n=0,full=true,wide=true,lines=true,repeat=true,start=0,end=446,playing=false,last=-1
 
-const set=(id,value)=>$(id).textContent=value
+const set=(id,value)=>$(id).textContent=tx(value)
 function toggle(el,on){el.classList.toggle('on',on);el.setAttribute('aria-pressed',on)}
 const improvements=[
  ['Compactar el armado',35,'La preparación es amplia para una pelota que se suelta con la mano.','La mano de la raqueta se queda más cerca del cuerpo durante el armado. El gesto vuelve a coincidir con el original al pasar por la pelota.'],
@@ -613,7 +618,7 @@ function compareText(){
  $('labels').style.display=mode===1?'flex':'none'
  $('racketLabel').style.display=mode!==1&&trace?'flex':'none'
  if(mode){
-  set('adTitle','Ejercicio para el golpe '+(n+1))
+  set('adTitle',choose('Ejercicio para el golpe '+(n+1),'Drill for shot '+(n+1),'第 '+(n+1)+' 拍练习'))
   set('tip',shots[n][8])
  }else set('adTitle','Para practicar')
 }
@@ -656,7 +661,7 @@ function paint(i){
  c.beginPath();c.arc(orb[i][0],orb[i][1],3.3*r,0,2*Math.PI);c.strokeStyle='#314125';c.lineWidth=1;c.stroke();c.fillStyle='#d9ff46';c.fill()
  }
 }
-function time(i){return (i/30).toFixed(2).replace('.',',')+' s'}
+function time(i){return (i/30).toFixed(2).replace('.',lang?'.':',')+(lang===2?' 秒':' s')}
 function numberFor(i){return shots.findLastIndex(s=>s[1][0]<=i)}
 function controls(){
  start=full?0:shots[n][1][0];end=full?446:(shots[n+1]?.[1][0]??447)-1
@@ -668,10 +673,10 @@ function draw(i,force=false){
  i=clamp(i,0,446);if(i===last&&!force)return
  current=last=i;n=numberFor(i)
  let s=shots[n],phase=s[1].findLastIndex(k=>k<=i),p=screenXY[i]
- set('name',s[0]);set('number','Golpe '+(n+1)+' de 7')
+ set('name',s[0]);set('number',choose('Golpe '+(n+1)+' de 7','Shot '+(n+1)+' of 7','第 '+(n+1)+' 拍，共 7 拍'))
  Array.from($('shots').children).forEach((b,k)=>toggle(b,k===n))
- Array.from($('phases').children).forEach((b,k)=>{toggle(b,k===phase);b.textContent=k===3?(n===6?'Cruce':'Impacto ≈'):names[k];b.title=time(s[1][k])})
- let [title,obs]=s[phase+2].split('|');set('title',title);set('obs',obs+(phase===3&&n!==6?' El centro del aro es una referencia gráfica. No se distingue la zona exacta de las cuerdas.':''));set('tip',s[8])
+ Array.from($('phases').children).forEach((b,k)=>{toggle(b,k===phase);b.textContent=tx(k===3?(n===6?'Cruce':'Impacto ≈'):names[k]);b.title=time(s[1][k])})
+ let [title,obs]=s[phase+2].split('|');set('title',title);set('obs',obs+(phase===3&&n!==6?' '+tx('El centro del aro es una referencia gráfica. No se distingue la zona exacta de las cuerdas.'):''));set('tip',s[8])
  $('slider').value=i;$('track').style.setProperty('--x',100*(i-start)/(end-start)+'%')
  set('time',time(i));set('frame',(i+1)+' / 447')
  const angle=(a,b)=>Math.atan2(p[a][0]-p[b][0],p[a][1]-p[b][1])
@@ -687,7 +692,7 @@ function resize(){
  else{stage.width=stage.clientWidth*d;stage.height=stage.clientHeight*d}
  draw(current,true)
 }
-function status(b){playing=b;$('play').innerHTML=icon(b?'pause':'play');$('play').title=b?'Pausar':'Reproducir';$('play').setAttribute('aria-label',$('play').title)}
+function status(b){playing=b;$('play').innerHTML=icon(b?'pause':'play');$('play').title=tx(b?'Pausar':'Reproducir');$('play').setAttribute('aria-label',$('play').title)}
 function pause(){v.pause();status(false)}
 function seek(i,stop=true){
  if(stop)pause();current=clamp(i,start,end);v.currentTime=(current+.15)/30;draw(current,true)
@@ -721,9 +726,9 @@ $('prev').onclick=()=>seek(current-1);$('next').onclick=()=>seek(current+1)
 $('play').onclick=play
 $('loop').onclick=()=>{repeat=!repeat;toggle($('loop'),repeat)}
 $('speed').onchange=()=>v.playbackRate=+$('speed').value
-$('audio').onclick=()=>{v.muted=!v.muted;$('audio').innerHTML=icon(v.muted?'mute':'sound');$('audio').title=v.muted?'Activar sonido':'Silenciar'}
+$('audio').onclick=()=>{v.muted=!v.muted;$('audio').innerHTML=icon(v.muted?'mute':'sound');$('audio').title=tx(v.muted?'Activar sonido':'Silenciar')}
 $('joint').onclick=()=>{lines=!lines;toggle($('joint'),lines);paint(current)}
-$('wide').onclick=()=>{wide=!wide;$('wide').innerHTML=icon('expand')+(wide?'Acercar':'Cancha');paint(current)}
+$('wide').onclick=()=>{wide=!wide;$('wide').innerHTML=icon('expand')+tx(wide?'Acercar':'Cancha');paint(current)}
 $('trace').onclick=()=>{trace=!trace;toggle($('trace'),trace);$('racketLabel').style.display=mode!==1&&trace?'flex':'none';render3(current)}
 $('info').onclick=()=>{pause();$('help').showModal()};$('close').onclick=()=>$('help').close()
 function view(k){yaw=[0,-Math.PI/2,0,.16][k];pitch=[.04,.12,1.48,.15][k];zoom=1;render3(current)}
@@ -734,7 +739,7 @@ function contactView(){
  yaw=n===6?-.52:-.98;pitch=.12;zoom=1
  seek(shots[n][1][3])
 }
-$('sphere').onclick=()=>{showBall=!showBall;toggle($('sphere'),showBall);$('sphere').title=showBall?'Ocultar pelota':'Mostrar pelota';paint(current);render3(current)}
+$('sphere').onclick=()=>{showBall=!showBall;toggle($('sphere'),showBall);$('sphere').title=tx(showBall?'Ocultar pelota':'Mostrar pelota');paint(current);render3(current)}
 $('more').onclick=()=>{zoom=Math.min(1.75,zoom+.15);render3(current)}
 $('less').onclick=()=>{zoom=Math.max(.55,zoom-.15);render3(current)}
 $('reset').onclick=()=>view(3)
@@ -749,9 +754,55 @@ window.onkeydown=e=>{
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();seek(current+(e.key==='ArrowRight'?1:-1))}
 }
 v.onseeked=()=>{if(!playing)draw(current,true)}
-v.onloadedmetadata=()=>seek(352)
+v.onloadedmetadata=()=>seek(0)
 v.onloadeddata=()=>draw(current,true)
 window.onresize=resize
-v.muted=true;v.playbackRate=.5;$('audio').innerHTML=icon('mute')
-controls();status(false);resize();if(v.readyState)seek(352);request()
+v.muted=true;v.playbackRate=1;$('audio').innerHTML=icon('mute')
+const lex=[["Golpe a golpe","Shot by shot","逐拍分析"],["Video completo","Full video","完整视频"],["Cómo leerlo","Guide","使用说明"],["Selecciona un golpe","Select a shot","选择击球"],["Video original","Original video","原始视频"],["Cancha","Full court","全场"],["Acercar","Zoom in","放大"],["Alejar","Zoom out","缩小"],["Pelota estimada","Estimated ball","估计球位"],["3D estimado","3D estimate","三维估算"],["Propuesta","Suggested","建议动作"],["Comparación","Comparison","动作对比"],["Propuesta 3D","3D suggestion","三维示范"],["Raqueta","Racket","球拍"],["Ver impacto","View contact","查看触球"],["Ver cruce","View pass","查看交会"],["Cámara","Camera","原视角"],["Desde la pared","Wall view","墙面视角"],["Arriba","Top view","俯视"],["Ver técnica propuesta","View suggested technique","查看建议动作"],["Superponer","Overlay","叠加"],["Solo propuesta","Suggestion only","仅看示范"],["Transparencia","Transparency","透明度"],["Inclinación del tronco","Torso tilt","躯干倾角"],["Rodilla izq.","Left knee","左膝"],["Rodilla der.","Right knee","右膝"],["Cuadro","Frame","帧"],["Para practicar","Practice drill","练习建议"],["Cerrar","Close","关闭"],["Cómo leer el movimiento","How to read the movement","如何分析动作"],["Preparación","Ready","准备"],["Armado","Backswing","引拍"],["Aceleración","Acceleration","加速"],["Impacto","Contact","触球"],["Impacto ≈","Contact ≈","触球 ≈"],["Cruce","Pass","交会"],["Terminación","Follow-through","随挥"],["Recuperación","Recovery","回位"],["Video con seguimiento corporal","Video with body tracking","身体追踪视频"],["Mostrar u ocultar articulaciones","Show or hide joints","显示或隐藏关节点"],["Articulaciones","Joints","关节点"],["Animación de cuerpo completo, arrastra para girar","Full-body animation, drag to rotate","全身动画，拖动可旋转"],["Pelota y trayectoria","Ball and flight path","网球与飞行轨迹"],["Ocultar pelota","Hide ball","隐藏网球"],["Mostrar pelota","Show ball","显示网球"],["Trayectoria de raqueta","Racket path","挥拍轨迹"],["Trayectoria","Path","轨迹"],["Restablecer vista","Reset view","重置视角"],["Ir al cambio clave","Jump to key change","跳至关键变化"],["Volver al original","Return to original","返回原动作"],["Ángulos estimados del video original","Estimated angles in the original video","原始视频中的估计角度"],["Cuadro anterior","Previous frame","上一帧"],["Cuadro siguiente","Next frame","下一帧"],["Tiempo de video","Video time","视频时间"],["Activar sonido","Unmute","打开声音"],["Silenciar","Mute","静音"],["Sonido","Sound","声音"],["Repetir","Loop","循环播放"],["Velocidad","Speed","播放速度"],["Reproducir","Play","播放"],["Pausar","Pause","暂停"],["Idioma","Language","语言"],["Vista 3D sin WebGL","WebGL unavailable","无法使用 WebGL"],["Este navegador no permite girar el modelo. Puedes ver toda la animación sincronizada en el archivo de video.","This browser cannot rotate the model. The MP4 shows the full synchronized animation with Spanish captions.","此浏览器无法旋转模型。可打开带西班牙语说明的完整同步动画视频。"],["Abrir la animación completa","Open full animation","打开完整动画"],["Rally Lab · Tenis contra la pared","Rally Lab · Tennis wall practice","Rally Lab · 网球对墙练习"],["0,25×","0.25×","0.25×"],["0,5×","0.5×","0.5×"],["0,75×","0.75×","0.75×"],["El centro del aro es una referencia gráfica. No se distingue la zona exacta de las cuerdas.","The center of the hoop is a visual reference. The precise spot on the strings cannot be determined.","拍框中心仅供示意，无法辨认拍线上的准确触球点。"]]
+const copyByLang=[[["Opening forehand","The free hand releases the ball|The racket moves away from the body as the ball drops toward its first bounce.","The racket waits behind her|Her right arm extends back and her feet stay apart. The bounce cues the forward swing.","The arm starts forward|Her hand drops slightly, then goes forward. The back heel begins to rise.","The ball heads toward the wall|Her body obscures the racket. The outgoing ball helps estimate when contact occurred.","The racket returns to the front|The back foot is up on its toes and the racket reappears in front of her body.","Small adjustment steps begin|Her hands return in front of her chest and her feet move closer before she steps forward.","Repeat the feed with a similar bounce each time. Finish with the racket in front and your feet ready for the next rebound.","Shorten the backswing|The backswing is long for a self-fed ball.|The racket hand stays closer to the body during preparation. The two movements come together again near contact."],["Low forehand","Small steps toward the wall|She approaches with the racket in front. The ball bounces while she is still adjusting her feet.","The racket head drops|Her torso leans forward and the racket passes behind her hip.","The racket drops below the hand|The hoop comes close to her thigh before swinging toward the ball. Her torso still tilts forward.","Contact near hip height|The ball is much lower than on shot 4. The racket moves toward the wall in front of her body.","The arm extends toward the wall|Her hand continues forward and her rear foot comes off the ground briefly.","Her stance widens again|She takes short steps and brings the racket back in front before the backhand.","Alternate low and medium bounces. For the low ball, bend your knees to lower your hips and see whether your head can stay steady.","Lower the hips by bending the knees|She leans forward to reach a low ball.|The hips drop, the knees bend more and the torso stays a little more upright. Compare the head and knee positions."],["Two-handed backhand","Her chest turns toward the camera|She moves toward the rebound with the racket near the center of her body.","Both hands take the racket back|Her feet move apart and the hoop sits below her hands. The ball has just bounced.","The hoop starts to rise|The ball is still rising and her hands move from her hips toward her chest.","A backhand at face height|The ball overlaps her face in the image and changes direction. Her heels lift during the swing.","Her body rises through the finish|Both hands finish high. One leg trails as the other foot returns to the ground.","The racket comes back down|Her knees bend again and the hoop returns in front of her waist.","Start turning as soon as you read the rebound. Compare five backhands where you let the ball rise with five taken a little earlier, keeping the height comfortable.","Start the backhand earlier|The ball reaches face height.|The turn and upward swing begin earlier. This version plays the backhand a few frames sooner while the ball is still rising."],["High forehand","Steps toward the back of the court|She moves away from the camera as the ball comes down from the wall. The racket stays in front.","The arm opens behind the torso|The ball rises after the bounce and she lifts her head to track it. The post hides part of her arm.","The hand rises to shoulder height|Her knees straighten and the racket head rises. The post makes it hard to see her wrist.","The ball is above the shoulder|She rises onto her toes. The post and motion blur make the exact contact frame uncertain.","The arm lowers in front|The racket drops after the high reach and her heels move back toward the ground.","Back to the ready position|The racket is in front and the steps get shorter before the next backhand.","Compare this forehand with shot 2. Adjust your distance before the bounce to find a comfortable height without stretching at the last moment.","Prepare earlier for the high forehand|There is little time between lifting the racket and reaching the ball.|The right hand and hoop start rising earlier. The final racket position at contact stays the same to isolate the preparation."],["Two-handed backhand","The racket waits in front|Her knees are bent, hands near waist height. She starts to turn toward the camera.","The hands move together|The hoop drops away from her torso as the feet move apart. The preparation looks like shot 3.","Hands rise as the body turns|Her feet are already apart. The right hand crosses the front of her body and the hoop rises toward the rebound.","The ball heads back to the wall|The ball rises close to her head and changes direction as her legs extend.","One leg stays in the air|The racket finishes high. She lands on the front foot and the back foot takes a few more frames to return.","Her body moves back to center|The racket lowers and the feet come closer together before she moves toward the short ball.","Use this backhand as a reference for shot 7. Pause as the hands start rising. Are you still moving backward or do you have room to turn?","Return to the ready position|The trailing foot stays up after the backhand.|The swing stays the same but recovery begins earlier. Watch when the foot lands and the racket returns in front of the body."],["Forehand on the move","The return lands short|She moves toward the wall. Her front foot steps forward while the racket is still in front.","Preparing on the run|Her arm takes the racket back as her stance widens.","A long step to reach the ball|The front foot has just landed and the back leg is still extended. The racket is behind her hip.","A forehand from a wide stance|Her front knee bends and the back heel lifts. The ball travels high toward the wall.","The arm continues forward|The racket keeps moving toward the wall. Her back foot starts to come forward.","She has to change direction|Her feet come together near the line. The next rebound forces her backward in the biggest change of direction in the clip.","Try two short steps before the long plant. After the shot, widen your stance again and prepare to move back as soon as you see the high return.","Shorten the final step|The last stride is long and she has to reverse direction almost immediately.|The trailing foot comes forward sooner and the hips follow. The front foot stays planted. Compare the space between the shoes."],["Final backhand attempt","The ball comes back high|She changes direction and retreats across the ground she just covered.","The backswing overlaps the retreat|Her feet are wide apart and her shoulders appear behind her hips in the image. The ball is still dropping.","Spacing changes during the turn|Her feet come closer together and her torso continues backward as her hands rise.","The ball continues past her|The ball passes the racket area and continues to the right of the frame. It is unclear whether it touched the frame or strings.","Her feet cross at the finish|The ball bounces behind her. Unlike shots 3 and 5, it does not return to the wall.","The rally ends|She slows down, lowers the racket and walks. She is no longer preparing for another shot.","Try five sequences of a short forehand and a deep backhand. Start recovering earlier and use short steps to turn without continuing to fall backward.","Slow down before turning|She continues retreating during the final backhand.|The overlay uses shot 5 as a reference, adjusts court position and widens the stance before the ball passes. It illustrates balance and cannot predict the outcome."]],[["起始正手","非持拍手放球|球拍逐渐离开身体，球向下落，即将第一次触地。","球拍在身后等待|右臂向后伸展，双脚保持分开。球落地反弹时，开始向前挥拍。","手臂开始前挥|手略微下沉，随后向前移动，后脚跟开始抬起。","球飞向墙面|球拍经过身体旁边时被挡住。根据出球方向，可以估计触球时刻。","球拍回到身前|后脚以脚尖支撑，球拍重新出现在身体前方。","开始小步调整|双手回到身前，两脚间距缩小，准备向前移动。","重复自行放球练习，尽量让每次反弹的高度一致。收拍时把球拍放回身前，双脚准备好迎接下一次反弹。","缩短引拍幅度|对于自行放出的球，这次引拍幅度较大。|引拍时让持拍手更靠近身体。接近触球时，示范动作与原动作再次重合。"],["低位正手","小步靠近墙面|她把球拍放在身前向前移动。球落地时，双脚仍在调整。","拍头下沉|上身前倾，球拍移到髋部后方。","拍头低于手部|向前迎球前，拍框靠近大腿。上身仍保持前倾。","在髋部附近触球|来球明显低于第 4 拍。球拍在身前向墙面挥出。","手臂向墙面伸展|手继续向前，后脚短暂离地。","双脚再次分开|她小步调整，球拍回到身前，准备打反手。","交替练习低弹球和中等高度的球。接低球时，试着屈膝降低髋部，观察头部能否保持稳定。","屈膝降低重心|为了够到低球，上身明显前倾。|示范中髋部下降，双膝弯曲更多，上身稍直。请对比头部和膝盖的位置。"],["双手反拍","胸部转向镜头|她朝反弹球移动，球拍靠近身体中线。","双手向后引拍|双脚分开，拍框低于双手。球刚刚落地反弹。","拍框开始上升|球仍在上升，双手从髋部附近向胸前移动。","在面部高度打反手|画面中球与面部重叠，随后改变方向。挥拍时双脚跟抬起。","随挥时身体上升|双手在高位完成随挥。一只脚落地时，另一条腿留在身后。","球拍回落到身前|双膝再次弯曲，拍框回到腰部前方。","判断出反弹方向后就开始转体。先打五次让球充分上升的反手，再打五次稍早迎球的反手，选择舒适的击球高度。","提前准备反手|球上升到了面部高度。|示范提前转体并向上挥拍，比原动作早几帧迎球，此时球仍在上升。"],["高位正手","向场地后方移动|球从墙面反弹下落，她逐渐远离镜头，球拍仍在身前。","手臂向身后展开|球落地后向上弹起，她抬头跟球。立柱遮住了部分手臂。","手抬到肩部高度|双膝伸展，拍框上升。立柱使手腕的位置难以辨认。","来球高于肩膀|她踮起脚尖。立柱遮挡和运动模糊使准确的触球帧难以判断。","手臂在身前下落|高位迎球后球拍下降，双脚跟向地面回落。","恢复准备姿势|球拍回到身前，步幅缩短，准备下一次反手。","把这次正手与第 2 拍比较。试着在球落地前调整好距离，选择舒适的击球高度，避免最后一刻过度伸展。","提前准备高位正手|从抬拍到迎球的时间很短。|右手和拍框更早开始上升。触球时的球拍位置保持不变，便于单独观察准备动作。"],["双手反拍","球拍在身前等待|双膝弯曲，双手靠近腰部，身体开始转向镜头。","双手一起移动|双脚分开时，拍框向下并远离躯干。引拍动作与第 3 拍相似。","双手上抬并转体|此时双脚已经分开。右手横过身前，拍框向上迎球。","球再次飞向墙面|球上升到头部附近，在双腿伸展时改变方向。","一条腿仍在空中|球拍在高位完成随挥。前脚先着地，几帧后后脚才落下。","身体回到中间位置|球拍下落，双脚靠拢，准备向前接短球。","用这次反手与第 7 拍比较。在双手开始上升时暂停，观察身体是否仍在后退，以及是否留出了足够的转体空间。","及时恢复准备姿势|反手击球后，后脚仍然抬起。|示范保留原来的挥拍动作，提前开始回位。留意后脚何时落地，以及球拍何时回到身前。"],["上步正手","回球落点较短|她向墙面移动。前脚迈出时，球拍还在身前。","移动中引拍|随着两脚距离增大，手臂把球拍向后带。","跨出大步去够球|前脚刚刚落地，后腿仍然伸展，球拍还在髋部后方。","大跨步击球|前膝弯曲，后脚跟抬起。球沿较高的弧线飞向墙面。","手臂继续向前|球拍继续朝墙面挥出，后脚开始跟上前脚。","需要迅速改变方向|双脚在线附近靠拢，下一次反弹迫使她后退。这是视频中幅度最大的一次变向。","在最后一次跨步前先用两个小步调整。击球后再次分开双脚，一看到回球较高就准备后退。","缩短最后一步|最后一步较大，紧接着就要反向移动。|后脚更早跟进，髋部随身体前移，前脚保持原来的支撑位置。请对比两脚之间的距离。"],["最后一次反手尝试","球高高弹回|她改变方向，向后退回刚才向前移动的区域。","边后退边引拍|双脚间距较大，画面中肩部位于髋部后方。球仍在下落。","转体时击球空间发生变化|双脚逐渐靠拢，双手上升时上身仍在后移。","球继续飞过|球经过球拍附近后继续向画面右侧移动。无法确定是否碰到了拍框或拍线。","随挥结束时双脚交叉|球在她身后落地。与第 3 拍和第 5 拍不同，这次球没有返回墙面。","连续对墙击球结束|她减速，放下球拍，开始走动，已不再准备下一拍。","练习五组正手短球接反手深球。提前回位，用小步调整，观察转体时能否避免身体继续后仰。","转体前先减速|最后一次反手挥拍时，身体仍在后退。|蓝色示范参考第 5 拍，调整场上位置，并在球经过前分开双脚。这是一种平衡练习，不能据此预测击球结果。"]]]
+const docs=[["The video has 447 frames at 30 fps. Select a shot by number or jump to a phase. Orange marks show estimated contacts or, for the last attempt, where the ball passes the racket. Times refer to the original video.","视频以每秒 30 帧播放，共 447 帧。点选数字选择击球，点选动作阶段跳至相应时刻。橙色标记表示估计触球时刻，最后一拍则表示球经过球拍附近的时刻。时间对应原始视频。"],["<b>View suggested technique</b> pauses on the key frame. The blue figure shows an alternative motion. Adjust transparency, isolate the suggestion, use the clock to return to the key frame or close with ×. The figures overlap when their movements match. Angles always refer to the original video.","点击<b>查看建议动作</b>可暂停在关键帧。蓝色人影展示另一种动作。你可以调节透明度、单独查看示范、点击时钟返回关键帧，或按 × 关闭。动作相同时两个模型会重合。角度始终来自原始视频。"],["The drills use this recording and general USTA guidance on [recovery] and {contact spacing}. Position and timing changes are illustrative. The ball always follows the original sequence.","这些练习参考了本段视频和美国网球协会关于[回位]及{击球空间}的一般建议。位置和时间的变化仅供示范，网球始终沿原视频的轨迹移动。"],["<b>Fastest transition.</b> About 1.50 s separate the running forehand (11.93 s) from the final attempt (13.43 s). The five earlier intervals range from 1.83 to 2.47 s. There is less time to reset the feet while moving back.","<b>最快的转换。</b>从上步正手（11.93 秒）到最后一次反手尝试（13.43 秒）仅约 1.50 秒。此前五次间隔为 1.83 至 2.47 秒。后退时调整双脚的时间更短。"],["<b>Compare</b> the backswings on shots 3, 5 and 7. Drag the figure to rotate. Use the space bar to play or pause and the arrow keys to step through frames.","<b>对比</b>第 3、5、7 拍的反手引拍。拖动模型可以旋转视角，按空格键播放或暂停，用方向键逐帧查看。"],["<b>Image angles.</b> Torso tilt measures the angle from vertical of the line between the hip and shoulder midpoints. Knee flexion uses the hip, knee and ankle, with 0° for a leg that looks straight. Perspective and crossed legs can alter these values substantially.","<b>画面角度。</b>躯干倾角是双髋中点与双肩中点连线相对竖直方向的夹角。膝关节屈曲角由髋、膝和踝的位置估算，画面中腿伸直时为 0°。透视和双腿交叉可能明显影响这些数值。"],["<b>Approximate reconstruction.</b> MediaPipe estimated poses from a single camera. Joint tracks were smoothed and wrists and racket adjusted manually at key frames. Depth, head rotation, clothing, foot contact and string orientation are illustrative. The 3D camera follows the hips. Use the full court view to check actual court position.","<b>近似重建。</b>MediaPipe 根据单个机位估算姿势。关节轨迹经过平滑处理，部分关键帧的手腕和球拍位置经过手动调整。深度、头部转动、服装、脚部着地和拍面方向仅供示意。三维镜头跟随髋部，实际场上位置请看全场画面。"],["The yellow ball button toggles the 3D ball and the green video markers. Select <b>View contact</b> to see the incoming path as a solid green line and the outgoing path as dots. For the six returns the path is fitted to the racket area. Depth and contact are illustrative. The exact point on the strings is unknown. Shot 7 shows only a pass. The ball follows the recording even in comparison mode.","黄色网球按钮控制三维网球和视频中的绿色标记。点击<b>查看触球</b>，绿色实线表示来球轨迹，点线表示出球方向。六次回球的轨迹已与球拍附近的位置对齐。深度和触球位置仅供示意，无法判断拍线上的准确触球点。第 7 拍只显示球经过球拍。对比时球仍沿原视频轨迹移动。"],["The green marker uses color detection and interpolation. It disappears during long gaps in tracking. Ball position, contact times and phases are approximate. The video cannot establish spin, force or weight distribution.","绿色标记来自颜色检测与插值。长时间无法追踪时不显示标记。球的位置、触球时刻和动作阶段均为估计值。无法根据本视频判断旋转、力量或重心分配。"]]
+const esShots=shots.map(a=>a.slice()),esChanges=improvements.map(a=>a.slice())
+const locales=['es','en','zh-Hans']
+function tx(s){return lex.find(r=>r[0]===s)?.[lang]??s}
+function choose(a,b,c){return [a,b,c][lang]}
+const texts=[],attributes=[],walker=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT)
+while(walker.nextNode()){
+ let u=walker.currentNode
+ if(lex.some(r=>r[0]===u.nodeValue.trim()))texts.push([u,u.nodeValue])
+}
+document.querySelectorAll('[aria-label],[title]').forEach(el=>{
+ for(const attr of ['aria-label','title'])if(el.hasAttribute(attr))attributes.push([el,attr,el.getAttribute(attr)])
+})
+const paragraphs=Array.from(document.querySelectorAll('#help p')),baseDocs=paragraphs.map(p=>p.innerHTML)
+const refs=Array.from($('help').querySelectorAll('a'),a=>a.href)
+function language(k,save){
+ lang=k;document.documentElement.lang=locales[k];$('language').value=locales[k]
+ if(save)try{localStorage.setItem('rally-locale',locales[k])}catch{}
+ document.title=tx('Rally Lab · Tenis contra la pared')
+ texts.forEach(([u,t])=>u.nodeValue=t.replace(t.trim(),tx(t.trim())))
+ attributes.forEach(([el,a,t])=>el.setAttribute(a,tx(t)))
+ paragraphs.forEach((p,j)=>{
+  p.innerHTML=k?docs[j][k-1].replace(/\[([^\]]+)\]/,'<a href="'+refs[0]+'" target="_blank" rel="noopener">$1</a>').replace(/\{([^}]+)\}/,'<a href="'+refs[1]+'" target="_blank" rel="noopener">$1</a>'):baseDocs[j]
+ })
+ for(let j=0;j<7;j++){
+  if(k===0){shots[j]=esShots[j].slice();improvements[j]=esChanges[j].slice()}
+  else{
+   const a=copyByLang[k-1][j],b=a[8].split('|')
+   shots[j]=[a[0],esShots[j][1],...a.slice(1,8)]
+   improvements[j]=[b[0],esChanges[j][1],b[1],b[2]]
+  }
+ }
+ $('wide').innerHTML=icon('expand')+tx(wide?'Acercar':'Cancha')
+ $('sphere').title=tx(showBall?'Ocultar pelota':'Mostrar pelota')
+ $('audio').title=tx(v.muted?'Activar sonido':'Silenciar')
+ Array.from($('shots').children).forEach((b,i)=>b.title=shots[i][0]+' · '+time(shots[i][1][3]))
+ document.documentElement.style.setProperty('--orig','"'+tx('Video original')+'"')
+ status(playing);resize()
+ if($('noGl')){let a=$('noGl');a.querySelector('h2').textContent=tx('Vista 3D sin WebGL');a.querySelector('p').textContent=tx('Este navegador no permite girar el modelo. Puedes ver toda la animación sincronizada en el archivo de video.');a.querySelector('a').textContent=tx('Abrir la animación completa')}
+}
+$('language').onchange=e=>language(locales.indexOf(e.target.value),true)
+let initialLanguage=0
+try{initialLanguage=Math.max(0,locales.indexOf(localStorage.getItem('rally-locale')))}catch{}
+
+controls();language(initialLanguage,false);if(v.readyState)seek(0);request()
 </script></html>
